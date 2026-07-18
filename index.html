@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vaibhav's Gita — Personal Companion</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  --saffron: #C4722A;
+  --saffron-deep: #9A5420;
+  --saffron-pale: rgba(196,114,42,0.08);
+  --saffron-border: rgba(196,114,42,0.2);
+  --lotus: #8B3A52;
+  --lotus-pale: rgba(139,58,82,0.08);
+  --lotus-border: rgba(139,58,82,0.2);
+  --forest: #2D5A3D;
+  --forest-pale: rgba(45,90,61,0.08);
+  --forest-border: rgba(45,90,61,0.2);
+  --cream: #FAF7F2;
+  --cream-d: #F0EBE1;
+  --cream-dd: #E4DDD0;
+  --ink: #1A160E;
+  --ink-m: #3D3426;
+  --ink-l: #7A6E5E;
+  --ink-f: #B8AE9E;
+  --rule: rgba(26,22,14,0.1);
+  --rule-d: rgba(26,22,14,0.18);
+  --gold: #C4972A;
+  --gold-pale: rgba(196,151,42,0.1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 13.5px;
+  line-height: 1.65;
+  min-height: 100vh;
+}
+
+/* NAV */
+.nav {
+  background: var(--ink);
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 2px solid var(--saffron);
+}
+
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.nav-brand {
+  font-family: 'Crimson Pro', serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--gold);
+  padding: 14px 24px 14px 0;
+  border-right: 1px solid rgba(255,255,255,0.1);
+  margin-right: 16px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.nav-tabs {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex: 1;
+}
+
+.nav-tabs::-webkit-scrollbar { display: none; }
+
+.nav-tab {
+  padding: 14px 14px;
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.45);
+  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: all .15s;
+  letter-spacing: .02em;
+}
+
+.nav-tab:hover { color: rgba(255,255,255,0.75); }
+.nav-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+/* PAGES */
+.page { display: none; }
+.page.active { display: block; }
+
+/* HOME PAGE */
+.home {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 32px 80px;
+}
+
+/* DAILY SHLOKA */
+.daily-card {
+  background: var(--ink);
+  border-radius: 20px;
+  padding: 40px 44px;
+  margin-bottom: 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.daily-card::before {
+  content: 'ॐ';
+  position: absolute;
+  right: 32px;
+  top: 20px;
+  font-family: 'Tiro Devanagari Sanskrit', serif;
+  font-size: 80px;
+  color: rgba(196,151,42,0.08);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.dc-eye {
+  font-size: 10px;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: .7;
+  margin-bottom: 16px;
+}
+
+.dc-sanskrit {
+  font-family: 'Tiro Devanagari Sanskrit', serif;
+  font-size: 22px;
+  color: rgba(255,255,255,0.9);
+  line-height: 1.8;
+  margin-bottom: 16px;
+}
+
+.dc-ref {
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: .1em;
+  margin-bottom: 16px;
+  opacity: .8;
+}
+
+.dc-meaning {
+  font-family: 'Crimson Pro', serif;
+  font-size: 17px;
+  font-style: italic;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.7;
+  margin-bottom: 20px;
+  border-left: 2px solid rgba(196,151,42,0.3);
+  padding-left: 16px;
+}
+
+.dc-learning {
+  font-size: 13px;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.7;
+  background: rgba(255,255,255,0.04);
+  border-radius: 10px;
+  padding: 14px 18px;
+}
+
+.dc-learning strong { color: rgba(255,255,255,0.75); }
+
+.dc-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.btn {
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: all .15s;
+  letter-spacing: .02em;
+}
+
+.btn-gold { background: var(--gold); color: var(--ink); }
+.btn-gold:hover { background: var(--saffron); }
+.btn-outline { background: transparent; color: rgba(255,255,255,0.5); border: 1px solid rgba(255,255,255,0.15); }
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+.btn-saffron { background: var(--saffron); color: white; }
+.btn-saffron:hover { background: var(--saffron-deep); }
+.btn-sm { padding: 6px 12px; font-size: 11px; }
+
+/* EMOTION SECTION */
+.emotion-section {
+  background: white;
+  border: 1px solid var(--rule-d);
+  border-radius: 16px;
+  padding: 28px 32px;
+  margin-bottom: 24px;
+}
+
+.es-title {
+  font-family: 'Crimson Pro', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.es-sub {
+  font-size: 12.5px;
+  color: var(--ink-l);
+  margin-bottom: 18px;
+}
+
+.emotion-controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.emotion-select {
+  flex: 1;
+  min-width: 220px;
+  padding: 10px 14px;
+  border: 1px solid var(--rule-d);
+  border-radius: 8px;
+  font-size: 13px;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+}
+
+.emotion-results {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.er-card {
+  background: var(--cream);
+  border: 1px solid var(--rule-d);
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+
+.er-ref {
+  font-size: 10px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--saffron);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.er-bookmark-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 0;
+  line-height: 1;
+}
+
+.er-sanskrit {
+  font-family: 'Tiro Devanagari Sanskrit', serif;
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 1.8;
+  margin-bottom: 8px;
+}
+
+.er-meaning {
+  font-family: 'Crimson Pro', serif;
+  font-size: 15px;
+  font-style: italic;
+  color: var(--ink-m);
+  line-height: 1.65;
+  margin-bottom: 8px;
+}
+
+.er-learning {
+  font-size: 12px;
+  color: var(--ink-l);
+  line-height: 1.65;
+  background: white;
+  border-radius: 8px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--saffron);
+}
+
+.er-learning strong { color: var(--ink); }
+
+/* CHAPTER PAGE */
+.chapter-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 32px 80px;
+}
+
+.chapter-header {
+  background: var(--ink);
+  border-radius: 16px;
+  padding: 28px 32px;
+  margin-bottom: 24px;
+}
+
+.ch-num {
+  font-size: 10px;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: .7;
+  margin-bottom: 6px;
+}
+
+.ch-title {
+  font-family: 'Crimson Pro', serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.92);
+  margin-bottom: 4px;
+}
+
+.ch-sub {
+  font-family: 'Tiro Devanagari Sanskrit', serif;
+  font-size: 18px;
+  color: var(--gold);
+  opacity: .8;
+  margin-bottom: 10px;
+}
+
+.ch-desc {
+  font-size: 13px;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.65;
+  max-width: 600px;
+}
+
+.ch-progress-bar {
+  margin-top: 16px;
+  height: 4px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.ch-progress-fill {
+  height: 100%;
+  background: var(--gold);
+  border-radius: 2px;
+  transition: width .3s;
+}
+
+.ch-progress-label {
+  font-size: 10px;
+  color: rgba(255,255,255,0.35);
+  margin-top: 5px;
+}
+
+/* SHLOKA LIST */
+.shloka-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.shloka-item {
+  border-bottom: 1px solid var(--rule);
+  padding: 16px 0;
+}
+
+.shloka-item:last-child { border-bottom: none; }
+
+.si-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.si-num {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  color: var(--saffron);
+  background: var(--saffron-pale);
+  border: 1px solid var(--saffron-border);
+  border-radius: 4px;
+  padding: 3px 8px;
+  flex-shrink: 0;
+}
+
+.si-preview {
+  font-family: 'Tiro Devanagari Sanskrit', serif;
+  font-size: 13px;
+  color: var(--ink-l);
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.si-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.si-read-btn {
+  background: none;
+  border: 1px solid var(--rule-d);
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 10px;
+  cursor: pointer;
+  color: var(--ink-l);
+  transition: all .15s;
+}
+
+.si-read-btn.read {
+  background: var(--forest-pale);
+  border-color: var(--forest-border);
+  color: var(--forest);
+}
+
+.si-bookmark-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  padding: 0 2px;
+  line-height: 1;
+  transition: transform .15s;
+}
+
+.si-bookmark-btn:hover { transform: scale(1.2); }
+
+.si-content {
+  display: none;
+  padding: 12px 0 4px;
+}
+
+.si-content.expanded { display: block; }
+
+.si-sanskrit {
+  font-family: 'Tiro Devanagari Sanskrit', serif;
+  font-size: 17px;
+  color: var(--ink);
+  line-height: 1.9;
+  margin-bottom: 12px;
+  padding: 14px 18px;
+  background: var(--cream-d);
+  border-radius: 8px;
+}
+
+.si-meaning {
+  font-family: 'Crimson Pro', serif;
+  font-size: 16px;
+  font-style: italic;
+  color: var(--ink-m);
+  line-height: 1.7;
+  margin-bottom: 12px;
+  padding-left: 14px;
+  border-left: 2px solid var(--rule-d);
+}
+
+.si-emotion-tag {
+  display: inline-block;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  background: var(--lotus-pale);
+  color: var(--lotus);
+  border: 1px solid var(--lotus-border);
+  letter-spacing: .05em;
+}
+
+.si-learning-btn {
+  font-size: 11.5px;
+  color: var(--saffron);
+  background: none;
+  border: 1px solid var(--saffron-border);
+  border-radius: 6px;
+  padding: 7px 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.si-learning-btn:hover { background: var(--saffron-pale); }
+
+.si-learning-result {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--ink-m);
+  line-height: 1.7;
+  background: var(--saffron-pale);
+  border: 1px solid var(--saffron-border);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+.si-loading {
+  display: inline-block;
+  font-size: 11px;
+  color: var(--ink-l);
+  padding: 6px 0;
+}
+
+/* BOOKMARKS PAGE */
+.bookmarks-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 32px 80px;
+}
+
+.page-header {
+  margin-bottom: 28px;
+}
+
+.page-title {
+  font-family: 'Crimson Pro', serif;
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.page-sub {
+  font-size: 13px;
+  color: var(--ink-l);
+}
+
+/* PROGRESS PAGE */
+.progress-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 32px 80px;
+}
+
+.progress-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.pg-stat {
+  background: white;
+  border: 1px solid var(--rule-d);
+  border-radius: 12px;
+  padding: 20px 22px;
+  text-align: center;
+}
+
+.pgs-num {
+  font-family: 'Crimson Pro', serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--saffron);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.pgs-label {
+  font-size: 11px;
+  color: var(--ink-l);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+
+.chapter-progress-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cpl-item {
+  background: white;
+  border: 1px solid var(--rule-d);
+  border-radius: 10px;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: border-color .15s;
+}
+
+.cpl-item:hover { border-color: var(--saffron); }
+
+.cpl-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.cpl-name { font-size: 13px; font-weight: 500; color: var(--ink); }
+.cpl-pct { font-size: 12px; color: var(--saffron); font-weight: 600; }
+
+.cpl-bar {
+  height: 3px;
+  background: var(--cream-dd);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.cpl-fill {
+  height: 100%;
+  background: var(--saffron);
+  border-radius: 2px;
+}
+
+/* LOADING */
+.loading-spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(196,114,42,0.2);
+  border-top-color: var(--saffron);
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.empty-state {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--ink-l);
+}
+
+.empty-state .es-icon { font-size: 40px; margin-bottom: 12px; }
+.empty-state .es-text { font-size: 14px; }
+
+@media (max-width: 700px) {
+  .nav-inner { padding: 0 16px; }
+  .home, .chapter-page, .bookmarks-page, .progress-page { padding: 20px 16px 60px; }
+  .daily-card { padding: 24px 20px; }
+  .progress-grid { grid-template-columns: 1fr 1fr; }
+  .emotion-controls { flex-direction: column; }
+  .emotion-select { width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">🪷 Vaibhav's Gita</div>
+    <div class="nav-tabs" id="navTabs">
+      <div class="nav-tab active" onclick="showPage('home')">Home</div>
+      <div class="nav-tab" onclick="showPage('bookmarks')">Bookmarks</div>
+      <div class="nav-tab" onclick="showPage('progress')">Progress</div>
+      <!-- Chapter tabs inserted by JS -->
+    </div>
+  </div>
+</nav>
+
+<!-- HOME PAGE -->
+<div class="page active" id="page-home">
+  <div class="home">
+
+    <!-- DAILY SHLOKA -->
+    <div class="daily-card" id="dailyCard">
+      <div class="dc-eye">Daily Shloka · <span id="todayDate"></span></div>
+      <div class="dc-sanskrit" id="dailySanskrit">
+        <span class="loading-spinner"></span> Loading today's shloka...
+      </div>
+      <div class="dc-ref" id="dailyRef"></div>
+      <div class="dc-meaning" id="dailyMeaning"></div>
+      <div class="dc-learning" id="dailyLearning"></div>
+      <div class="dc-actions">
+        <button class="btn btn-gold" onclick="loadDailyShloka(true)">✦ New Shloka</button>
+        <button class="btn btn-outline" id="dailyBookmarkBtn" onclick="bookmarkDaily()">☆ Bookmark</button>
+      </div>
+    </div>
+
+    <!-- EMOTION SECTION -->
+    <div class="emotion-section">
+      <div class="es-title">What are you feeling right now?</div>
+      <div class="es-sub">Select an emotion and receive 5 shlokas with guidance for your chart.</div>
+      <div class="emotion-controls">
+        <select class="emotion-select" id="emotionSelect">
+          <option value="">— Choose your emotion —</option>
+          <optgroup label="Difficult Emotions">
+            <option value="anger and frustration">Anger & Frustration</option>
+            <option value="anxiety and worry about the future">Anxiety & Worry About the Future</option>
+            <option value="comparison and feeling behind others">Comparison & Feeling Behind Others</option>
+            <option value="impatience and wanting things faster">Impatience & Wanting Things Faster</option>
+            <option value="feeling lost and without direction">Feeling Lost & Without Direction</option>
+            <option value="exhaustion and depletion">Exhaustion & Depletion</option>
+            <option value="self-doubt and low confidence">Self-Doubt & Low Confidence</option>
+            <option value="grief and sadness">Grief & Sadness</option>
+            <option value="fear of failure">Fear of Failure</option>
+            <option value="loneliness and isolation">Loneliness & Isolation</option>
+            <option value="guilt and regret">Guilt & Regret</option>
+            <option value="restlessness and inability to be present">Restlessness & Inability to Be Present</option>
+            <option value="feeling stuck and unable to move forward">Feeling Stuck & Unable to Move Forward</option>
+            <option value="overwhelm and too much pressure">Overwhelm & Too Much Pressure</option>
+            <option value="resentment and bitterness">Resentment & Bitterness</option>
+          </optgroup>
+          <optgroup label="Seeking Guidance">
+            <option value="uncertainty about life purpose and destiny">Uncertainty About Life Purpose & Destiny</option>
+            <option value="wanting clarity on the right path">Wanting Clarity on the Right Path</option>
+            <option value="needing strength to keep going">Needing Strength to Keep Going</option>
+            <option value="seeking patience and acceptance">Seeking Patience & Acceptance</option>
+            <option value="wanting to be more present">Wanting to Be More Present</option>
+            <option value="searching for meaning in suffering">Searching for Meaning in Suffering</option>
+            <option value="needing courage to take action">Needing Courage to Take Action</option>
+            <option value="wanting detachment from outcomes">Wanting Detachment from Outcomes</option>
+          </optgroup>
+          <optgroup label="Positive States to Deepen">
+            <option value="gratitude and appreciation">Gratitude & Appreciation</option>
+            <option value="hope and renewed motivation">Hope & Renewed Motivation</option>
+            <option value="love for family">Love for Family</option>
+            <option value="desire to serve and contribute">Desire to Serve & Contribute</option>
+            <option value="peace and stillness">Peace & Stillness</option>
+            <option value="clarity and focus">Clarity & Focus</option>
+          </optgroup>
+        </select>
+        <button class="btn btn-saffron" onclick="loadEmotionShlokas()">Find Shlokas</button>
+      </div>
+      <div class="emotion-results" id="emotionResults"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- BOOKMARKS PAGE -->
+<div class="page" id="page-bookmarks">
+  <div class="bookmarks-page">
+    <div class="page-header">
+      <div class="page-title">🔖 Bookmarked Shlokas</div>
+      <div class="page-sub">Your personally saved verses for quick reference.</div>
+    </div>
+    <div id="bookmarksList"></div>
+  </div>
+</div>
+
+<!-- PROGRESS PAGE -->
+<div class="page" id="page-progress">
+  <div class="progress-page">
+    <div class="page-header">
+      <div class="page-title">📿 Reading Progress</div>
+      <div class="page-sub">Your journey through the Bhagavad Gita.</div>
+    </div>
+    <div class="progress-grid">
+      <div class="pg-stat">
+        <div class="pgs-num" id="totalRead">0</div>
+        <div class="pgs-label">Shlokas Read</div>
+      </div>
+      <div class="pg-stat">
+        <div class="pgs-num" id="totalBookmarks">0</div>
+        <div class="pgs-label">Bookmarked</div>
+      </div>
+      <div class="pg-stat">
+        <div class="pgs-num" id="totalPct">0%</div>
+        <div class="pgs-label">Complete</div>
+      </div>
+    </div>
+    <div class="chapter-progress-list" id="chapterProgressList"></div>
+  </div>
+</div>
+
+<!-- CHAPTER PAGES inserted by JS -->
+<div id="chapterPages"></div>
+
+<script>
+// ============================================================
+// VAIBHAV'S KUNDALI CONTEXT — injected into every API call
+// ============================================================
+const KUNDALI = `Vaibhav Sharma, born July 11 1992, 11:32 PM, Agra. 
+Ascendant: Pisces 17°58' Revati (Mercury-ruled, Pushan deity — completion, transition, guidance).
+Sun: Gemini 25°54' 4H Punarvasu — Atmakaraka (soul planet), return of light after darkness.
+Moon: Scorpio 21°46' 9H Jyeshtha — deep emotional processing, anxiety, comparison suffering.
+Mercury: Cancer 21°3' 5H Ashlesha — penetrating coiling intelligence, analytical depth.
+Venus: Cancer 3°37' 5H Pushya — Vargottama, Mahadasha lord, nourishment, warmth.
+Mars: Aries 25°48' 2H Dhanishtha — Amatyakaraka, self-earned wealth, direct action.
+Jupiter: Leo 17°42' 6H Purva Phalguni — Vargottama, career through solving hard problems.
+Saturn: Capricorn 23°15' 11H — Sasa Yoga (Pancha Mahapurusha), gains through sustained effort.
+Rahu: Sagittarius 5°50' 10H Mula — unconventional career destiny, going to root of things.
+Ketu: Gemini 5°50' 4H — detachment from conventional structures.
+Current Dasha: Venus-Mercury. Saturn on Ascendant through June 2027. Rahu exits 12H July 26 2026.
+Key patterns: late-peak chart, peaks in 40s-50s. Specific struggles: anger, comparison to peers, impatience, worry about future, inability to be present, seeking reassurance. Core philosophy: build quietly, trust the long arc, be present where you are. Destiny: enterprise AI advisory business 2030, financial independence 2035-36.`;
+
+// ============================================================
+// GITA DATA — All 18 chapters with shloka counts
+// ============================================================
+const CHAPTERS = [
+  { num: 1, name: "Arjuna Vishada Yoga", sanskrit: "अर्जुन विषाद योग", desc: "The distress of Arjuna — confusion, grief, and the inability to act when standing at the threshold of great change.", shlokas: 47, theme: "grief, paralysis, confusion before a new beginning", emotion: "feeling lost" },
+  { num: 2, name: "Sankhya Yoga", sanskrit: "सांख्य योग", desc: "The yoga of knowledge — Krishna reveals the eternal nature of the soul, the duty of action, and the foundation of wisdom.", shlokas: 72, theme: "wisdom, eternal soul, duty, equanimity", emotion: "self-doubt" },
+  { num: 3, name: "Karma Yoga", sanskrit: "कर्म योग", desc: "The yoga of selfless action — act fully without attachment to the fruit. This is the chapter for those who must work in the world.", shlokas: 43, theme: "selfless action, duty without attachment, working in the world", emotion: "exhaustion" },
+  { num: 4, name: "Jnana Karma Sanyasa Yoga", sanskrit: "ज्ञान कर्म संन्यास योग", desc: "The yoga of wisdom and renunciation — how knowledge transforms action and liberates the actor.", shlokas: 42, theme: "wisdom, liberation through knowledge, divine descent", emotion: "seeking meaning" },
+  { num: 5, name: "Karma Sanyasa Yoga", sanskrit: "कर्म संन्यास योग", desc: "Renunciation through action — the peace that comes from performing action without ego.", shlokas: 29, theme: "renunciation, equanimity, inner peace", emotion: "peace" },
+  { num: 6, name: "Dhyana Yoga", sanskrit: "ध्यान योग", desc: "The yoga of meditation — how to steady the restless mind through practice and detachment.", shlokas: 47, theme: "meditation, mind control, steadiness, presence", emotion: "restlessness" },
+  { num: 7, name: "Jnana Vijnana Yoga", sanskrit: "ज्ञान विज्ञान योग", desc: "Knowledge of the Absolute — understanding the nature of the divine and the material world.", shlokas: 30, theme: "divine knowledge, nature of reality, wisdom", emotion: "uncertainty about purpose" },
+  { num: 8, name: "Aksara Brahma Yoga", sanskrit: "अक्षर ब्रह्म योग", desc: "The imperishable Absolute — the nature of the eternal beyond time, death, and rebirth.", shlokas: 28, theme: "eternal reality, death, what endures", emotion: "fear" },
+  { num: 9, name: "Raja Vidya Raja Guhya Yoga", sanskrit: "राज विद्या राज गुह्य योग", desc: "The royal secret — the most intimate knowledge of the divine's relationship with all beings.", shlokas: 34, theme: "divine grace, devotion, the secret of existence", emotion: "loneliness" },
+  { num: 10, name: "Vibhuti Yoga", sanskrit: "विभूति योग", desc: "Divine manifestations — how the divine expresses itself in the excellence and glory of the world.", shlokas: 42, theme: "divine excellence, awe, seeing God in greatness", emotion: "gratitude" },
+  { num: 11, name: "Vishwarupa Darshana Yoga", sanskrit: "विश्वरूप दर्शन योग", desc: "The vision of the cosmic form — the overwhelming revelation of the infinite totality of existence.", shlokas: 55, theme: "awe, cosmic perspective, humility before the infinite", emotion: "overwhelm" },
+  { num: 12, name: "Bhakti Yoga", sanskrit: "भक्ति योग", desc: "The yoga of devotion — the most direct path through love, surrender, and devotion.", shlokas: 20, theme: "devotion, love, surrender, direct path to the divine", emotion: "love" },
+  { num: 13, name: "Kshetra Kshetrajna Vibhaga Yoga", sanskrit: "क्षेत्र क्षेत्रज्ञ विभाग योग", desc: "The field and the knower — the difference between body, mind, and the immortal consciousness within.", shlokas: 35, theme: "body and soul, consciousness, the immortal witness", emotion: "confusion about identity" },
+  { num: 14, name: "Gunatraya Vibhaga Yoga", sanskrit: "गुणत्रय विभाग योग", desc: "The three qualities of nature — how tamas, rajas, and sattva bind and liberate the soul.", shlokas: 27, theme: "nature's qualities, what drives behavior, liberation from conditioning", emotion: "feeling stuck" },
+  { num: 15, name: "Purushottama Yoga", sanskrit: "पुरुषोत्तम योग", desc: "The supreme person — the eternal tree of existence and the highest truth beyond all dualities.", shlokas: 20, theme: "ultimate reality, the eternal person, liberation", emotion: "seeking truth" },
+  { num: 16, name: "Daivasura Sampad Vibhaga Yoga", sanskrit: "दैवासुर संपद विभाग योग", desc: "Divine and demonic qualities — the two paths of human expression and their fruits.", shlokas: 24, theme: "virtues and vices, right and wrong action, character", emotion: "anger" },
+  { num: 17, name: "Shraddhatraya Vibhaga Yoga", sanskrit: "श्रद्धात्रय विभाग योग", desc: "The three types of faith — how our deepest convictions shape our actions, food, worship, and sacrifice.", shlokas: 28, theme: "faith, conviction, the quality of our choices", emotion: "doubt" },
+  { num: 18, name: "Moksha Sanyasa Yoga", sanskrit: "मोक्ष संन्यास योग", desc: "The yoga of liberation and surrender — the final synthesis. Do your duty, surrender the fruit, and be free.", shlokas: 78, theme: "liberation, surrender, final teaching, freedom", emotion: "seeking freedom" }
+];
+
+// Total shlokas
+const TOTAL_SHLOKAS = CHAPTERS.reduce((s, c) => s + c.shlokas, 0);
+
+// ============================================================
+// STATE
+// ============================================================
+let state = {
+  read: {}, // { "ch-shloka": true }
+  bookmarks: {}, // { "ch-shloka": {chapter, shloka, data} }
+  dailyShloka: null,
+  dailyDate: null
+};
+
+function saveState() {
+  try {
+    localStorage.setItem('vaibhav_gita_state', JSON.stringify(state));
+  } catch(e) {}
+}
+
+function loadState() {
+  try {
+    const s = localStorage.getItem('vaibhav_gita_state');
+    if (s) state = JSON.parse(s);
+  } catch(e) {}
+}
+
+// ============================================================
+// API CALL
+// ============================================================
+async function callClaude(prompt, maxTokens = 800) {
+  const response = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-6',
+      max_tokens: maxTokens,
+      messages: [{ role: 'user', content: prompt }]
+    })
+  });
+  const data = await response.json();
+  if (data.content && data.content[0]) return data.content[0].text;
+  throw new Error('API error');
+}
+
+async function getShlokaData(chapter, shloka) {
+  const ch = CHAPTERS[chapter - 1];
+  const prompt = `You are a Bhagavad Gita scholar and Vedic astrologer. Provide data for Bhagavad Gita Chapter ${chapter} (${ch.name}), Shloka ${shloka}.
+
+KUNDALI CONTEXT:
+${KUNDALI}
+
+Respond ONLY with a JSON object, no markdown, no backticks:
+{
+  "sanskrit": "the authentic Sanskrit shloka text in Devanagari script",
+  "transliteration": "romanized transliteration",
+  "meaning": "English translation (2-3 sentences, poetic and clear)",
+  "emotion": "the primary emotion this shloka addresses (one short phrase)",
+  "kundali_learning": "A deeply personalized 3-4 sentence interpretation specifically for Vaibhav based on his chart. Reference his specific chart placements, his struggles (anger, comparison, impatience, job search difficulty, feeling behind peers), and his destiny (Sasa Yoga, late-peak chart, 2030 business, financial independence 2036). Make it feel like guidance written just for him."
+}`;
+
+  const text = await callClaude(prompt, 600);
+  const clean = text.replace(/```json|```/g, '').trim();
+  return JSON.parse(clean);
+}
+
+async function getDailyShloka() {
+  // Pick a shloka based on the day of year
+  const now = new Date();
+  const dayOfYear = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
+  
+  // Distribute across all 700 shlokas
+  let cumulative = 0;
+  let targetChapter = 1, targetShloka = 1;
+  const shlokaIndex = dayOfYear % TOTAL_SHLOKAS;
+  
+  for (const ch of CHAPTERS) {
+    if (shlokaIndex < cumulative + ch.shlokas) {
+      targetChapter = ch.num;
+      targetShloka = shlokaIndex - cumulative + 1;
+      break;
+    }
+    cumulative += ch.shlokas;
+  }
+
+  const ch = CHAPTERS[targetChapter - 1];
+  const prompt = `You are a Bhagavad Gita scholar and Vedic astrologer. Today's featured shloka is from Bhagavad Gita Chapter ${targetChapter} (${ch.name}), Shloka ${targetShloka}.
+
+KUNDALI CONTEXT:
+${KUNDALI}
+
+Today is ${now.toDateString()}. Vaibhav is going through a difficult job search, feeling depleted, and needs genuine spiritual guidance.
+
+Respond ONLY with a JSON object, no markdown, no backticks:
+{
+  "chapter": ${targetChapter},
+  "shloka": ${targetShloka},
+  "sanskrit": "authentic Sanskrit in Devanagari",
+  "meaning": "poetic English translation (2-3 sentences)",
+  "kundali_learning": "Deeply personal guidance for Vaibhav (4-5 sentences). Speak directly to his current situation — job search difficulty, Rahu in 12H ending July 26, feeling lost, comparison to peers, Sasa Yoga destiny, the turning point approaching. Make him feel genuinely seen and guided."
+}`;
+
+  const text = await callClaude(prompt, 700);
+  const clean = text.replace(/```json|```/g, '').trim();
+  return JSON.parse(clean);
+}
+
+async function getEmotionShlokas(emotion) {
+  const prompt = `You are a Bhagavad Gita scholar and Vedic astrologer. Vaibhav is feeling: "${emotion}".
+
+KUNDALI CONTEXT:
+${KUNDALI}
+
+Select 5 Bhagavad Gita shlokas that most powerfully address this emotion for someone with Vaibhav's specific chart and life situation. Prioritize shlokas that speak to his exact struggles (Scorpio Moon anxiety, comparison patterns, Pisces Ascendant absorption, Saturn Sasa Yoga patience, late-peak chart trajectory).
+
+Respond ONLY with a JSON array of 5 objects, no markdown, no backticks:
+[
+  {
+    "chapter": number,
+    "shloka": number,
+    "sanskrit": "Devanagari Sanskrit text",
+    "meaning": "poetic English translation (2 sentences)",
+    "kundali_learning": "3-4 sentences of deeply personal guidance for Vaibhav connecting this shloka to his chart, his current struggles, and his destiny. Speak directly to the emotion he selected."
+  }
+]`;
+
+  const text = await callClaude(prompt, 1200);
+  const clean = text.replace(/```json|```/g, '').trim();
+  return JSON.parse(clean);
+}
+
+// ============================================================
+// DAILY SHLOKA
+// ============================================================
+let currentDailyData = null;
+
+async function loadDailyShloka(forceNew = false) {
+  const dateStr = new Date().toDateString();
+  document.getElementById('todayDate').textContent = dateStr;
+  
+  document.getElementById('dailySanskrit').innerHTML = '<span class="loading-spinner"></span> Loading today\'s shloka...';
+  document.getElementById('dailyRef').textContent = '';
+  document.getElementById('dailyMeaning').textContent = '';
+  document.getElementById('dailyLearning').textContent = '';
+
+  try {
+    const data = await getDailyShloka();
+    currentDailyData = data;
+    const key = `${data.chapter}-${data.shloka}`;
+    const isBookmarked = state.bookmarks[key];
+
+    document.getElementById('dailySanskrit').textContent = data.sanskrit;
+    document.getElementById('dailyRef').textContent = `Chapter ${data.chapter}, Shloka ${data.shloka} · ${CHAPTERS[data.chapter-1].name}`;
+    document.getElementById('dailyMeaning').textContent = data.meaning;
+    document.getElementById('dailyLearning').innerHTML = `<strong>Your Kundali Guidance:</strong> ${data.kundali_learning}`;
+    document.getElementById('dailyBookmarkBtn').textContent = isBookmarked ? '★ Bookmarked' : '☆ Bookmark';
+  } catch(e) {
+    document.getElementById('dailySanskrit').textContent = 'Could not load shloka. Please check your connection.';
+  }
+}
+
+function bookmarkDaily() {
+  if (!currentDailyData) return;
+  const key = `${currentDailyData.chapter}-${currentDailyData.shloka}`;
+  if (state.bookmarks[key]) {
+    delete state.bookmarks[key];
+    document.getElementById('dailyBookmarkBtn').textContent = '☆ Bookmark';
+  } else {
+    state.bookmarks[key] = { chapter: currentDailyData.chapter, shloka: currentDailyData.shloka, data: currentDailyData };
+    document.getElementById('dailyBookmarkBtn').textContent = '★ Bookmarked';
+  }
+  saveState();
+  updateProgressStats();
+}
+
+// ============================================================
+// EMOTION SHLOKAS
+// ============================================================
+async function loadEmotionShlokas() {
+  const emotion = document.getElementById('emotionSelect').value;
+  if (!emotion) return;
+
+  const container = document.getElementById('emotionResults');
+  container.innerHTML = '<div class="si-loading"><span class="loading-spinner"></span> Finding shlokas for your heart...</div>';
+
+  try {
+    // Check bookmarks first for relevant shlokas
+    const bookmarkedKeys = Object.keys(state.bookmarks);
+    
+    const shlokas = await getEmotionShlokas(emotion);
+    
+    container.innerHTML = '';
+    shlokas.forEach((s, i) => {
+      const key = `${s.chapter}-${s.shloka}`;
+      const isBookmarked = state.bookmarks[key];
+      const ch = CHAPTERS[s.chapter - 1];
+      
+      const card = document.createElement('div');
+      card.className = 'er-card';
+      if (isBookmarked) card.style.borderColor = 'var(--gold)';
+      
+      card.innerHTML = `
+        <div class="er-ref">
+          ${isBookmarked ? '★ Bookmarked · ' : ''}Ch.${s.chapter} Shloka ${s.shloka} · ${ch.name}
+          <button class="er-bookmark-btn" onclick="toggleBookmarkEmotion('${key}', ${JSON.stringify(s).replace(/'/g, "&#39;")})" title="${isBookmarked ? 'Remove bookmark' : 'Bookmark'}">${isBookmarked ? '★' : '☆'}</button>
+        </div>
+        <div class="er-sanskrit">${s.sanskrit}</div>
+        <div class="er-meaning">${s.meaning}</div>
+        <div class="er-learning"><strong>For you, Vaibhav:</strong> ${s.kundali_learning}</div>
+      `;
+      container.appendChild(card);
+    });
+  } catch(e) {
+    container.innerHTML = '<div class="si-loading">Could not load shlokas. Please try again.</div>';
+  }
+}
+
+function toggleBookmarkEmotion(key, data) {
+  if (state.bookmarks[key]) {
+    delete state.bookmarks[key];
+  } else {
+    const [ch, sh] = key.split('-');
+    state.bookmarks[key] = { chapter: parseInt(ch), shloka: parseInt(sh), data };
+  }
+  saveState();
+  updateProgressStats();
+  loadEmotionShlokas(); // refresh
+}
+
+// ============================================================
+// CHAPTER PAGES
+// ============================================================
+function buildChapterPages() {
+  const container = document.getElementById('chapterPages');
+  const navTabs = document.getElementById('navTabs');
+
+  CHAPTERS.forEach(ch => {
+    // Nav tab
+    const tab = document.createElement('div');
+    tab.className = 'nav-tab';
+    tab.textContent = `${ch.num}. ${ch.name.split(' ').slice(0,2).join(' ')}`;
+    tab.onclick = () => showPage(`chapter-${ch.num}`);
+    navTabs.appendChild(tab);
+
+    // Page
+    const page = document.createElement('div');
+    page.className = 'page';
+    page.id = `page-chapter-${ch.num}`;
+
+    const readCount = getChapterReadCount(ch.num);
+    const pct = Math.round(readCount / ch.shlokas * 100);
+
+    page.innerHTML = `
+      <div class="chapter-page">
+        <div class="chapter-header">
+          <div class="ch-num">Chapter ${ch.num} of 18 · ${ch.shlokas} Shlokas</div>
+          <div class="ch-title">${ch.name}</div>
+          <div class="ch-sub">${ch.sanskrit}</div>
+          <div class="ch-desc">${ch.desc}</div>
+          <div class="ch-progress-bar">
+            <div class="ch-progress-fill" id="chFill-${ch.num}" style="width:${pct}%"></div>
+          </div>
+          <div class="ch-progress-label" id="chLabel-${ch.num}">${readCount} of ${ch.shlokas} shlokas read · ${pct}%</div>
+        </div>
+        <div class="shloka-list" id="shlokaList-${ch.num}">
+          ${buildShlokaItems(ch)}
+        </div>
+      </div>
+    `;
+    container.appendChild(page);
+  });
+}
+
+function buildShlokaItems(ch) {
+  let html = '';
+  for (let i = 1; i <= ch.shlokas; i++) {
+    const key = `${ch.num}-${i}`;
+    const isRead = state.read[key];
+    const isBookmarked = state.bookmarks[key];
+    html += `
+      <div class="shloka-item" id="si-${key}">
+        <div class="si-header" onclick="toggleShloka('${key}')">
+          <div class="si-num">Shloka ${i}</div>
+          <div class="si-preview" id="preview-${key}">Tap to expand and load...</div>
+          <div class="si-actions">
+            <button class="si-read-btn ${isRead ? 'read' : ''}" id="readBtn-${key}" onclick="event.stopPropagation(); toggleRead('${key}', ${ch.num})">${isRead ? '✓ Read' : 'Mark Read'}</button>
+            <button class="si-bookmark-btn" id="bmBtn-${key}" onclick="event.stopPropagation(); toggleBookmarkShloka('${key}', ${ch.num}, ${i})" title="${isBookmarked ? 'Remove' : 'Bookmark'}">${isBookmarked ? '★' : '☆'}</button>
+          </div>
+        </div>
+        <div class="si-content" id="content-${key}"></div>
+      </div>
+    `;
+  }
+  return html;
+}
+
+async function toggleShloka(key) {
+  const content = document.getElementById(`content-${key}`);
+  const [chapter, shloka] = key.split('-').map(Number);
+
+  if (content.classList.contains('expanded')) {
+    content.classList.remove('expanded');
+    return;
+  }
+
+  content.classList.add('expanded');
+
+  if (content.dataset.loaded) return;
+
+  content.innerHTML = '<div class="si-loading"><span class="loading-spinner"></span> Loading shloka...</div>';
+
+  try {
+    const data = await getShlokaData(chapter, shloka);
+    content.dataset.loaded = '1';
+    content.dataset.shlokadata = JSON.stringify(data);
+
+    // Update preview
+    const preview = document.getElementById(`preview-${key}`);
+    if (preview) preview.textContent = data.sanskrit.substring(0, 60) + '...';
+
+    const isRead = state.read[key];
+    const isBookmarked = state.bookmarks[key];
+
+    content.innerHTML = `
+      <div class="si-sanskrit">${data.sanskrit}</div>
+      <div class="si-meaning">${data.meaning}</div>
+      <div class="si-emotion-tag">✦ ${data.emotion}</div>
+      <button class="si-learning-btn" onclick="loadKundaliLearning('${key}')">
+        🪷 My Kundali Guidance
+      </button>
+      <div class="si-learning-result" id="learning-${key}" style="display:none">${data.kundali_learning}</div>
+    `;
+  } catch(e) {
+    content.innerHTML = '<div class="si-loading">Could not load. Tap to retry.</div>';
+    content.dataset.loaded = '';
+  }
+}
+
+function loadKundaliLearning(key) {
+  const el = document.getElementById(`learning-${key}`);
+  if (el) {
+    el.style.display = el.style.display === 'none' ? 'block' : 'none';
+  }
+}
+
+function toggleRead(key, chapter) {
+  state.read[key] = !state.read[key];
+  const btn = document.getElementById(`readBtn-${key}`);
+  if (btn) {
+    btn.textContent = state.read[key] ? '✓ Read' : 'Mark Read';
+    btn.classList.toggle('read', state.read[key]);
+  }
+  saveState();
+  updateChapterProgress(chapter);
+  updateProgressStats();
+}
+
+async function toggleBookmarkShloka(key, chapter, shloka) {
+  const btn = document.getElementById(`bmBtn-${key}`);
+  if (state.bookmarks[key]) {
+    delete state.bookmarks[key];
+    if (btn) btn.textContent = '☆';
+  } else {
+    // Try to get data if already loaded
+    const content = document.getElementById(`content-${key}`);
+    let data = null;
+    if (content && content.dataset.shlokadata) {
+      data = JSON.parse(content.dataset.shlokadata);
+    }
+    state.bookmarks[key] = { chapter, shloka, data };
+    if (btn) btn.textContent = '★';
+  }
+  saveState();
+  updateProgressStats();
+}
+
+function getChapterReadCount(chapterNum) {
+  return Object.keys(state.read).filter(k => k.startsWith(`${chapterNum}-`) && state.read[k]).length;
+}
+
+function updateChapterProgress(chapterNum) {
+  const ch = CHAPTERS[chapterNum - 1];
+  const readCount = getChapterReadCount(chapterNum);
+  const pct = Math.round(readCount / ch.shlokas * 100);
+  const fill = document.getElementById(`chFill-${chapterNum}`);
+  const label = document.getElementById(`chLabel-${chapterNum}`);
+  if (fill) fill.style.width = pct + '%';
+  if (label) label.textContent = `${readCount} of ${ch.shlokas} shlokas read · ${pct}%`;
+}
+
+// ============================================================
+// BOOKMARKS PAGE
+// ============================================================
+async function renderBookmarks() {
+  const container = document.getElementById('bookmarksList');
+  const keys = Object.keys(state.bookmarks);
+
+  if (keys.length === 0) {
+    container.innerHTML = '<div class="empty-state"><div class="es-icon">☆</div><div class="es-text">No bookmarks yet. Star shlokas that speak to you.</div></div>';
+    return;
+  }
+
+  container.innerHTML = '<div class="si-loading"><span class="loading-spinner"></span> Loading bookmarks...</div>';
+
+  let html = '<div class="shloka-list">';
+  for (const key of keys) {
+    const bm = state.bookmarks[key];
+    const ch = CHAPTERS[bm.chapter - 1];
+    const isRead = state.read[key];
+
+    if (bm.data) {
+      html += `
+        <div class="shloka-item">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+            <div class="si-num">Ch.${bm.chapter} · Shloka ${bm.shloka}</div>
+            <div style="font-size:11px;color:var(--ink-l);flex:1">${ch.name}</div>
+            <button class="si-read-btn ${isRead ? 'read' : ''}" onclick="toggleRead('${key}', ${bm.chapter})">${isRead ? '✓ Read' : 'Mark Read'}</button>
+            <button class="si-bookmark-btn" onclick="removeBookmarkAndRefresh('${key}')">★</button>
+          </div>
+          <div class="si-sanskrit">${bm.data.sanskrit}</div>
+          <div class="si-meaning">${bm.data.meaning}</div>
+          <div class="er-learning" style="margin-top:8px"><strong>Your guidance:</strong> ${bm.data.kundali_learning}</div>
+        </div>
+      `;
+    } else {
+      html += `
+        <div class="shloka-item">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div class="si-num">Ch.${bm.chapter} · Shloka ${bm.shloka}</div>
+            <div style="font-size:12px;color:var(--ink-l);flex:1">${ch.name} — tap the chapter to load full content</div>
+            <button class="si-bookmark-btn" onclick="removeBookmarkAndRefresh('${key}')">★</button>
+          </div>
+        </div>
+      `;
+    }
+  }
+  html += '</div>';
+  container.innerHTML = html;
+}
+
+function removeBookmarkAndRefresh(key) {
+  delete state.bookmarks[key];
+  saveState();
+  updateProgressStats();
+  renderBookmarks();
+  const btn = document.getElementById(`bmBtn-${key}`);
+  if (btn) btn.textContent = '☆';
+}
+
+// ============================================================
+// PROGRESS PAGE
+// ============================================================
+function updateProgressStats() {
+  const totalRead = Object.values(state.read).filter(Boolean).length;
+  const totalBookmarks = Object.keys(state.bookmarks).length;
+  const pct = Math.round(totalRead / TOTAL_SHLOKAS * 100);
+
+  const tr = document.getElementById('totalRead');
+  const tb = document.getElementById('totalBookmarks');
+  const tp = document.getElementById('totalPct');
+  if (tr) tr.textContent = totalRead;
+  if (tb) tb.textContent = totalBookmarks;
+  if (tp) tp.textContent = pct + '%';
+
+  // Chapter list
+  const list = document.getElementById('chapterProgressList');
+  if (list) {
+    list.innerHTML = CHAPTERS.map(ch => {
+      const readCount = getChapterReadCount(ch.num);
+      const pct = Math.round(readCount / ch.shlokas * 100);
+      return `
+        <div class="cpl-item" onclick="showPage('chapter-${ch.num}')">
+          <div class="cpl-top">
+            <div class="cpl-name">Ch.${ch.num} · ${ch.name}</div>
+            <div class="cpl-pct">${readCount}/${ch.shlokas} · ${pct}%</div>
+          </div>
+          <div class="cpl-bar"><div class="cpl-fill" style="width:${pct}%"></div></div>
+        </div>
+      `;
+    }).join('');
+  }
+}
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function showPage(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+
+  const page = document.getElementById(`page-${pageId}`);
+  if (page) page.classList.add('active');
+
+  // Match tab
+  const tabs = document.querySelectorAll('.nav-tab');
+  tabs.forEach(t => {
+    const onclick = t.getAttribute('onclick') || '';
+    if (onclick.includes(`'${pageId}'`)) t.classList.add('active');
+  });
+
+  // Special renders
+  if (pageId === 'bookmarks') renderBookmarks();
+  if (pageId === 'progress') updateProgressStats();
+}
+
+// ============================================================
+// INIT
+// ============================================================
+loadState();
+buildChapterPages();
+loadDailyShloka();
+updateProgressStats();
+</script>
+</body>
+</html>
